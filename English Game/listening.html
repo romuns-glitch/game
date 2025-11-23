@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Listening Game</title>
+<style>body{font-family:Arial;background:#fffdf6;margin:0;padding:24px;display:flex;justify-content:center} .card{max-width:780px;width:100%;background:white;padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.06)} button{padding:10px;border-radius:8px;border:none;background:#2b6cb0;color:white;cursor:pointer} .small{color:#555;font-size:13px}</style>
+</head><body>
+<div class="card">
+  <h2>Listening — Dengarkan lalu pilih jawaban</h2>
+  <p class="small">Instruksi: Tekan <strong>Play</strong> untuk mendengar kalimat bahasa Inggris. Pilih jawaban yang sesuai. (Instruksi dalam Bahasa Indonesia & English)</p>
+  <div id="prog"></div>
+  <button id="play">Play ▶</button>
+  <h3 id="q"></h3>
+  <div id="choices"></div>
+  <p id="fb" class="small"></p>
+</div>
+<script>
+const items=[
+ {text:"I would like a cup of coffee, please.",choices:["I want tea.","I want coffee.","I need water."],a:1},
+ {text:"Where is the nearest bus stop?",choices:["Where is the bus stop?","What is the time?","How much is it?"],a:0},
+ {text:"She studies at the university.",choices:["She works at a bank.","She studies at the university.","She plays football."],a:1}
+];
+let idx=0,score=0;
+const q=document.getElementById('q'), choices=document.getElementById('choices'), fb=document.getElementById('fb'), play=document.getElementById('play'), prog=document.getElementById('prog');
+function speak(text){ if('speechSynthesis' in window){const u=new SpeechSynthesisUtterance(text);u.lang='en-US';speechSynthesis.speak(u);} else {alert('Speech Synthesis not supported in this browser. Use Chrome/Edge.');}}
+function load(){ prog.textContent=`Question ${idx+1} / ${items.length}`; q.textContent='Listen and choose the correct sentence.'; choices.innerHTML=''; fb.textContent='';
+ items[idx].choices.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>check(i,b);choices.appendChild(b);});}
+function check(i,btn){Array.from(choices.children).forEach(b=>b.disabled=true);
+ if(i===items[idx].a){btn.style.background='#9ae6b4';fb.textContent='Benar!';score++;}
+ else{btn.style.background='#feb2b2';choices.children[items[idx].a].style.background='#e6ffef';fb.textContent='Salah.';}
+ setTimeout(()=>{idx++; if(idx<items.length) load(); else finish();},900);
+}
+play.onclick=()=>{speak(items[idx].text);};
+function finish(){q.textContent=`Selesai! Score: ${score} / ${items.length}`;choices.innerHTML='';}
+load();
+</script>
+</body></html>

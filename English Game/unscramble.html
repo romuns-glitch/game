@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Unscramble</title>
+<style>body{font-family:Arial;background:#fff7ff;margin:0;padding:24px;display:flex;justify-content:center} .card{max-width:820px;width:100%;background:white;padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.06)} .scramble{font-size:22px;font-weight:700;letter-spacing:4px} input{padding:8px;width:100%;margin-top:10px} button{margin-top:8px;padding:8px;border-radius:8px;background:#2b6cb0;color:white;border:none}</style></head><body>
+<div class="card">
+<h2>Unscramble the Word</h2>
+<p class="small">Unscramble the letters to make a correct English word.</p>
+<div id="qbox"></div>
+<input id="ans" placeholder="Type your answer"/>
+<button id="check">Check</button>
+<p id="fb" class="small"></p>
+</div>
+<script>
+const items=[{w:'APPLE',s:'PAPLE'},{w:'TRAIN',s:'RATIN'},{w:'DOCTOR',s:'CDOTOR'}];
+let idx=0;
+const qbox=document.getElementById('qbox'), ans=document.getElementById('ans'), fb=document.getElementById('fb');
+function load(){ qbox.innerHTML=`<div class="scramble">${items[idx].s}</div>`; ans.value=''; fb.textContent=''; }
+document.getElementById('check').onclick=()=>{
+ const a=ans.value.trim().toUpperCase();
+ if(a===items[idx].w){ fb.textContent='Correct!'; idx++; if(idx<items.length) load(); else fb.textContent='Well done — all correct!'; }
+ else fb.textContent='Try again.';}
+load();
+</script>
+</body></html>

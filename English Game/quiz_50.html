@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Quiz 50</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#f6f9ff;margin:0;padding:24px;display:flex;justify-content:center}
+.card{max-width:800px;width:100%;background:white;padding:20px;border-radius:12px;box-shadow:0 6px 24px rgba(20,20,50,0.08)}
+button{padding:10px 14px;border-radius:8px;border:1px solid #dbe8fb;background:white;cursor:pointer;margin:6px 0;width:100%;text-align:left}
+.correct{background:#e6ffef;border-color:#9ae6b4}
+.wrong{background:#fff5f5;border-color:#feb2b2}
+#next{display:none;margin-top:10px;background:#2b6cb0;color:white;border:none;padding:10px 16px;border-radius:8px}
+.small{color:#666;font-size:13px}
+</style></head><body>
+<div class="card">
+  <h2>Quiz — 50 questions (SMA)</h2>
+  <p class="small">Tema: Food, Animals, School, Daily Activities, Jobs, Travel</p>
+  <div id="prog"></div>
+  <h3 id="q"></h3>
+  <div id="choices"></div>
+  <p id="fb" class="small"></p>
+  <button id="next">Next</button>
+</div>
+<script>
+const Q = [
+{q:"Which food is rich in protein?",c:["Chicken","Candy","Soda"],a:0},
+{q:"Choose the correct sentence:",c:["I am cooking dinner.","I cooking dinner.","I am cook dinner."],a:0},
+{q:"Which animal is a mammal?",c:["Shark","Dolphin","Eagle"],a:1},
+{q:"Select the verb:",c:["Happiness","Run","Blue"],a:1},
+{q:"A place where students study is called…",c:["Library","Hospital","Airport"],a:0},
+{q:"Which is a daily activity?",c:["Sleeping","Mountain","Laptop"],a:0},
+{q:"A doctor’s job is to…",c:["Teach students","Treat patients","Build houses"],a:1},
+{q:"Which country would you likely travel to for the Eiffel Tower?",c:["Japan","France","Brazil"],a:1}
+];
+while(Q.length<50){Q.push({q:"Choose the best sentence:",c:["I will study tonight.","I studied tomorrow.","I study yesterday."],a:0})}
+let idx=0,score=0;
+const qEl=document.getElementById('q'), choices=document.getElementById('choices'), fb=document.getElementById('fb'), prog=document.getElementById('prog');
+const next=document.getElementById('next');
+function load(){ prog.textContent=`Question ${idx+1} / ${Q.length} | Score: ${score}`; qEl.textContent=Q[idx].q; choices.innerHTML=''; fb.textContent=''; next.style.display='none';
+Q[idx].c.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>ans(i,b);choices.appendChild(b)});}
+function ans(i,btn){Array.from(choices.children).forEach(b=>b.disabled=true);
+ if(i===Q[idx].a){btn.classList.add('correct');fb.textContent='Correct! +1';score++;}
+ else{btn.classList.add('wrong');choices.children[Q[idx].a].classList.add('correct');fb.textContent='Incorrect.';}
+ next.style.display='block';
+}
+next.onclick=()=>{idx++; if(idx<Q.length) load(); else finish();}
+function finish(){qEl.textContent=`Game complete! Final score: ${score} / ${Q.length}`;choices.innerHTML='';fb.textContent='';next.style.display='none'}
+load();
+</script>
+</body></html>

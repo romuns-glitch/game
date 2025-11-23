@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Crossword</title>
+<style>body{font-family:Arial;background:#f6fff8;margin:0;padding:24px;display:flex;justify-content:center} .card{max-width:760px;width:100%;background:white;padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.06)} input.let{width:24px;text-align:center;border:1px solid #ddd;padding:4px;margin:1px} .row{margin-bottom:6px}</style></head><body>
+<div class="card">
+<h2>Mini Crossword</h2>
+<p class="small">Fill the boxes using clues.</p>
+<div>
+<div><b>Across</b></div>
+<div>1. A hot drink made from beans (6)</div>
+</div>
+<form id="cw">
+<div class="row"><input class="let" maxlength="1" id="c1"><input class="let" maxlength="1" id="c2"><input class="let" maxlength="1" id="c3"><input class="let" maxlength="1" id="c4"><input class="let" maxlength="1" id="c5"><input class="let" maxlength="1" id="c6"></div>
+<button type="button" id="check">Check</button>
+<p id="fb" class="small"></p>
+</form>
+</div>
+<script>
+document.getElementById('check').onclick=()=>{
+ const vals=[...Array(6)].map((_,i)=>document.getElementById('c'+(i+1)).value.toUpperCase());
+ if(vals.join('')==='COFFEE'){ document.getElementById('fb').textContent='Correct! COFFEE.'; } else { document.getElementById('fb').textContent='Not yet — try again.'; }
+};
+</script>
+</body></html>

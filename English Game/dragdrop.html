@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Drag & Drop Matching</title>
+<style>body{font-family:Arial;background:#fff7ff;margin:0;padding:24px;display:flex;justify-content:center} .card{max-width:900px;width:100%;background:white;padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.06)} .cols{display:flex;gap:12px} .box{flex:1;padding:10px;border-radius:8px;border:1px dashed #ddd;min-height:220px} .item{padding:8px;margin:6px;background:#f0f8ff;border-radius:6px;cursor:grab}</style>
+</head><body>
+<div class="card">
+  <h2>Match the Word with the Picture</h2>
+  <p class="small">Drag the word and drop it on the correct picture.</p>
+  <div class="cols">
+    <div class="box" id="images"></div>
+    <div class="box" id="words"></div>
+  </div>
+  <p id="fb"></p>
+</div>
+<script>
+const pairs=[
+ {w:'apple', svg:`<svg width="120" height="80" viewBox="0 0 24 24"><circle cx="12" cy="13" r="5" fill="#ff6b6b"/></svg>`},
+ {w:'dog', svg:`<svg width="120" height="80" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="3" fill="#ffd27f"/></svg>`},
+ {w:'train', svg:`<svg width="120" height="80" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="10" rx="2" fill="#c3b5ff"/></svg>`}
+];
+const images=document.getElementById('images'), words=document.getElementById('words'), fb=document.getElementById('fb');
+pairs.sort(()=>Math.random()-0.5).forEach(p=>{
+ const d=document.createElement('div'); d.className='drop'; d.dataset.word=p.w; d.style.padding='10px'; d.style.margin='8px'; d.style.borderRadius='6px'; d.style.border='1px solid #eee';
+ d.innerHTML=`${p.svg}<div style="text-align:center" class="small">drop here</div>`;
+ d.addEventListener('dragover',e=>e.preventDefault());
+ d.addEventListener('drop',e=>{e.preventDefault(); const word=e.dataTransfer.getData('text'); check(word,d);});
+ images.appendChild(d);
+});
+const shuffled = pairs.map(p=>p.w).sort(()=>Math.random()-0.5);
+shuffled.forEach(w=>{
+ const it=document.createElement('div'); it.className='item'; it.textContent=w; it.draggable=true;
+ it.addEventListener('dragstart',e=>e.dataTransfer.setData('text',w));
+ words.appendChild(it);
+});
+let correct=0;
+function check(word,d){
+ if(word===d.dataset.word){ d.style.background='#e6ffef'; d.innerHTML += '<div class="small">✔</div>'; correct++; d.removeEventListener('drop',()=>{}); fb.textContent='Good!'; }
+ else{ fb.textContent='Wrong — try again.'; }
+ if(correct===pairs.length) fb.textContent='All matched! Great job.'; }
+</script>
+</body></html>
